@@ -38,6 +38,20 @@ def lookup_benchmark():
         print(f"{n:>8} {scan:>10.4f} {hashed:>10.4f}")
 
 
+def million_benchmark():
+    print("\n1,000,000 values (seconds)")
+    data = [random.randint(0, 10**9) for _ in range(1_000_000)]
+    print(f"merge sort, 1,000,000 integers: {timed(merge_sort, data):.2f}")
+    table = HashTable()
+
+    def fill():
+        for value in data:
+            table.put(value, value)
+
+    print(f"hash table, 1,000,000 inserts:  {timed(fill):.2f}")
+
+
 if __name__ == "__main__":
     sorting_benchmark()
     lookup_benchmark()
+    million_benchmark()
